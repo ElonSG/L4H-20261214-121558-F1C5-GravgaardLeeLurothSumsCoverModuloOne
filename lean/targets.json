@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-121558-F1C5-GravgaardLeeLurothSumsCoverModuloOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1f8497f6ccd1601d9b0ff27e6b1c7de0b9f5a9d4ca5ae387e24349ee5b41caf5",
+      "source": {
+        "revision": "d015c1a7f40f7dc7e00e48e82af72d9d35a58fe1",
+        "path": "README.md",
+        "sha256": "b296e0ff8edfc1869930d1c6fe4eeb0e5f2c6332d8b4beef87af99c3aad72fe4",
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 2.1, Conjecture 2.2, pp. 6–7. The conjecture is displayed on p. 7. See pp. 1–2, 4 and 6 for the sumset, congruence and digit conventions.",
+        "prior_credit": "Gravgaard and Lee state Conjecture 2.2. Their Theorem 2.1 and its proof in Section 6.1 establish a gap in the ordinary sumset and leave coverage by integer translates open in this version.\nGravgaard 与 Lee 提出猜想 2.2。定理 2.1 及其在第 6.1 节的证明给出普通和集的缺口，该版保留了整数平移后的覆盖问题。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For $k\\in\\{3,4\\}$, let $L_{\\le k}$ be the set of values of infinite Lüroth expansions $[d_1,d_2,\\ldots]$ whose digits satisfy $2\\le d_n\\le k$ for every $n\\ge 1$. Does the sumset cover every residue class modulo one?\n\n$$\nL_{\\le 3}+L_{\\le 4}\\equiv\\mathbb R\\pmod 1.\n$$\nEquivalently, for every $r\\in\\mathbb R$, do there exist $x\\in L_{\\le 3}$, $y\\in L_{\\le 4}$ and $m\\in\\mathbb Z$ such that $x+y=r+m$?",
+          "title": "Gravgaard–Lee Conjecture 2.2 on Lüroth sums modulo one",
+          "value": "The conjecture asks whether two explicitly bounded Lüroth digit sets suffice to represent every real residue class as a sum."
+        },
+        "zh": {
+          "statement": "对 $k\\in\\{3,4\\}$，令 $L_{\\le k}$ 为无穷吕罗特展开 $[d_1,d_2,\\ldots]$ 的值所成的集合，其中每个 $n\\ge 1$ 都满足 $2\\le d_n\\le k$。这两个集合的和是否覆盖每个模一剩余类？\n\n$$\nL_{\\le 3}+L_{\\le 4}\\equiv\\mathbb R\\pmod 1.\n$$\n等价地，对任意 $r\\in\\mathbb R$，是否都存在 $x\\in L_{\\le 3}$、$y\\in L_{\\le 4}$ 和 $m\\in\\mathbb Z$，使得 $x+y=r+m$？",
+          "title": "Gravgaard–Lee 猜想 2.2：吕罗特和集的模一覆盖",
+          "value": "该猜想判定这两个具有指定数字上界的吕罗特集合之和能否表示每个实数模一剩余类。"
+        }
+      }
+    }
+  }
 }
