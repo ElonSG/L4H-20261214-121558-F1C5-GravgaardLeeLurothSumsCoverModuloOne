@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "全 2 流可用于两个集合。全 3 流可用于上界 3，全 4 流可用于上界 4。任意一位取 0 或 1 都违反下界。",
+      "clause": "digit-domain",
+      "conclusion": "目标两侧的数字域依次是 {2,3} 和 {2,3,4}。每个上界只限制允许值，数字流可使用其中任意子集。",
+      "definitions": "原文将 L_A 定义为每位均在 A 中的无穷吕罗特展开值集，并取 A={2,…,k} 得到 L≤k。从论文第 n+1 位到 Lean 第 n 位的换标给出数字流的双向对应。",
+      "dependencies": "此处依赖自然数函数与逐位自然数序。取值条件由同一集合定义的 HasSum 给出。",
+      "hypotheses": "自然数值域及下界 2 与原文正整数且排除 1 的要求等价。上界在每一位取同一个 k，并包含端点。",
+      "nonvacuity": "全 2 流给出两集合共有的值 1。全 3 流和全 4 流分别给出 2/5 和 3/11。",
+      "quantifiers": "每个集合成员各有一个定义在全体自然数上的数字流。对该流的每一位同时施加上下界。目标分别取 k=3 和 k=4，两项的数字流可随 r 和各自的取值选择。",
+      "scope_and_credit": "锚定冻结 README 第 5 行首句和 Target 第 10 行，两处连续逐字匹配。原文第 4 页给出数字域，第 6 页定义有界吕罗特集合。 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时乘积为空且取 1，首项为 1/d₁。n=1 时分母为 d₂d₁(d₁−1)，与论文展开的第二项一致。",
+      "clause": "series-term",
+      "conclusion": "换标后逐项得到同一吕罗特级数。Lean 第 n 项为正且至多为 1/2^(n+1)。",
+      "definitions": "Finset.range n 恰包含下标 0 到 n−1，因此依次对应原式乘积中的第 1 到第 n 位。当前数字因子取 digits n，各前项因子取对应的数字乘其减一，整式在实数中取倒数。",
+      "dependencies": "依赖 Finset.range 的下标约定、有限乘积的单位元、自然数嵌入实数，以及正实数倒数的序性质。",
+      "hypotheses": "合法流各位至少为 2，所以当前因子至少为 2，前项因子各至少为 2，分母严格为正。",
+      "nonvacuity": "全 2 流逐项达到几何上界，首两项为 1/2 和 1/4。",
+      "quantifiers": "对每个合法数字流和每个自然数 n 定义一个实数项。论文第 n+1 项对应 Lean 第 n 项。",
+      "scope_and_credit": "锚定冻结 README 第 19–23 行中公式到空积说明及 Target 第 3–6 行。原文第 4 页第 1.2 节列出级数及前三项。 https://arxiv.org/pdf/2506.12513v2#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "级数和至少为正的首项且不超过 1。值 1 由全 2 流给出。值 0 不属于这两个集合。",
+      "clause": "expansion-value",
+      "conclusion": "每个纸面合法展开的值提供一个 Lean 成员见证。每个 Lean 成员则由见证流和级数和的唯一性还原为同一个纸面展开值。",
+      "definitions": "合法流各项为正且受几何级数 1/2^(n+1) 控制，因此绝对可和。在实数中，HasSum 的有限子集求和极限与按自然数次序的级数和一致，且和唯一。",
+      "dependencies": "依赖实数完备性、几何级数比较及实数中绝对可和级数的 HasSum 表述。",
+      "hypotheses": "数字界只约束作为见证的流。绝对收敛从下界 2 得出，对两种上界均适用。",
+      "nonvacuity": "常值数字 c 的各项为 (1/c) 乘公比 1/(c(c−1)) 的几何项，和为 (c−1)/(c(c−1)−1)。取 c=2、3、4 即得 1、2/5、3/11。",
+      "quantifiers": "对每个候选实数 x，成员条件存在同一个无穷数字流满足逐位界和 HasSum。HasSum 指定该流的全部项以 x 为和。",
+      "scope_and_credit": "锚定冻结 README 第 18 行和 Target 第 11 行。原文第 4 页以级数给出 (0,1] 内的吕罗特值，第 6 页把逐位限制施加在这种展开上。 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "用 r+j 代替 r，其中 j 为整数，在相同 x、y 下把 m 改为 m−j 即可。每个实数都可用 r−⌊r⌋ 归约到 [0,1) 中的代表元。",
+      "clause": "sumset-congruence",
+      "conclusion": "逐个 r 的见证等价于 ℝ⊆S+ℤ。反向包含 S+ℤ⊆ℝ 自动成立，且 ℝ+ℤ=ℝ，因此得到论文的集合模一同余。",
+      "definitions": "令 S 为两个吕罗特集合的闵可夫斯基和。x+y=r+m 等价于 r=x+y+z，其中 z=−m∈ℤ。给定 r=x+y+z 时反取 m=−z。Lean 将整数 m 嵌入实数后相加。",
+      "dependencies": "依赖闵可夫斯基和、整数加法逆元，以及整数到实数的保加法嵌入。",
+      "hypotheses": "两个见证分别满足各自的集合成员条件。整数见证允许正、负、零，符合平移集合所用的全部整数。",
+      "nonvacuity": "取 x=y=1。用 r=0 作为零类代表元时 m=2，用 r=3 时 m=−1，两式同给 x+y=2。",
+      "quantifiers": "外层任取实数代表元 r。给定 r 后，分别从两个集合取得一个加数，并存在整数 m，使两边表示同一模一剩余类。",
+      "scope_and_credit": "锚定冻结 README 第 23 行及 Target 第 16 行。论文第 1 页定义闵可夫斯基和，第 2 页定义集合模一同余。 https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第 6.1 节给出的普通和集缺口是 (49/72,899/1320)。因它位于 (0,1) 且和集包含于 (0,2]，对其中每个 t，剩余类覆盖等价于 t+1 属于和集。该节的缺口估计只排除了 t 落在和集内。",
+      "clause": "residue-coverage",
+      "conclusion": "对每个模一剩余类，普通和集至少含该类的一个代表元。这正是原文第 7 页的猜想公式，也是冻结 README 紧接其后的全称表述。",
+      "definitions": "两个 lurothSet 实例固定上界 3、4。将成员条件拆开后得到对应的两套逐位界、两个吕罗特级数和与一个整数平移等式。",
+      "dependencies": "命题依赖上述两套展开值定义和模一等价。论文定理 2.1 比较的数字界和加数个数提供背景，猜想的逐类存在性依然是本条的命题内容。",
+      "hypotheses": "r 的域是全体实数。上界 3 和 4 是命题中的常数，约束各自的全部数位。等式仅要求这两个加数和整数平移。",
+      "nonvacuity": "两集合均含 1，故覆盖零剩余类。取全 3 流与全 4 流，得到 r=37/55、m=0 的非零剩余类见证。论文第 25 页也给出该和。",
+      "quantifiers": "∀r 在全部存在量词之前，允许每个 r 各选 x、y、m。x、y 的成员资格各自内含一个数字流见证，两个数字流之间没有耦合条件。",
+      "scope_and_credit": "锚定冻结 README 第 7–10 行和 Target 第 13–16 行。Maiken Gravgaard 和 Ying Wai Lee 在第 2.1 节共同陈述猜想 2.2，题号及公式见第 7 页。定理 2.1 的缺口结论证明见第 6.1 节第 24–25 页。 https://arxiv.org/pdf/2506.12513v2#page=7 https://arxiv.org/pdf/2506.12513v2#page=24 https://arxiv.org/pdf/2506.12513v2#page=25",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed389995a2e1e1f41903ecd8b19b0513ed0f4449b52a9cf347e3cf6d44602d8f",
+  "repository": "lean4human/L4H-20261214-121558-F1C5-GravgaardLeeLurothSumsCoverModuloOne",
+  "reviewer_operation": "site-review-fqRqi9yQ1h3pYrqYDQokQ0SQ7_8uhBhv0Q4AHysFBt0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-121558-F1C5-GravgaardLeeLurothSumsCoverModuloOne 的冻结坐标取自 review-context.json 和 HTTP 200 审核快照，两份正文一致。登记修订及发布修订均为 1，README 和 Target 均指向提交 d015c1a7f40f7dc7e00e48e82af72d9d35a58fe1。README 第 1、5–10、14、18–23 行的标题、陈述、来源及假设与登记正文和实施请求逐字一致。登记与实施请求的中英文标题、陈述、出处及假设相同，参考文献和目标登记也相同。冻结 Target 与实施件及两份 JSON 解码得到的 UTF-8 字节相同，含尾部换行。SHA-256 与冻结 targetDigest 和实施清单相同。实施目录 SHA256SUMS 全部通过，其中源 PDF 摘要为 108385e88928e8b80d2cad7250b86203e87bfd740decb7b167baf6efd9a922ca，发布原稿摘要为 e6868577fda46092a01ff8b99ca401252ca4a659b38b29761abe5a0d96d62759。冻结 README 的 SHA-256 为 b296e0ff8edfc1869930d1c6fe4eeb0e5f2c6332d8b4beef87af99c3aad72fe4。\n\n固定 PDF 首页署名为 Maiken Gravgaard 和 Ying Wai Lee，arXiv 页边标注为 arXiv:2506.12513v2 [math.NT] 17 Feb 2026。第 2.1 节在第 6–7 页说 “However, we are unable to determine whether $L_{\\le3}+L_{\\le4}+\\mathbb Z$ equals $\\mathbb R$. Figure 8 indicates that many sums in $L_{\\le3}+L_{\\le4}$ cluster densely enough to suggest the presence of a genuine interval, say $[1,2]$. This observation naturally leads to the following conjecture.” 第 7 页紧接 “Conjecture 2.2.”，公式转写为 $L_{\\le3}+L_{\\le4}\\equiv\\mathbb R\\pmod 1$。以上合并 PDF 行折并以 KaTeX 转写数学。论文首页、README 第 14 行、登记作者及原猜想条目的 origin.proposers 一致。2026 是所核 arXiv 版本年份。 https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=7\n\n第 1–2、4、6 页依次提供集合运算、展开公式和统一逐位数字界。五组连续逐字锚覆盖数字流量词、级数项、级数值、模一同余和最终覆盖断言。论文定理 2.1 给出较大和集 L≤3+L≤5 与 L≤4+L≤4 的覆盖、三个 L≤3 的覆盖、较小和集 L≤3+L≤3 的模一遗漏，以及所审计和集的普通缺口。由数字界单调性，较小和集包含于待审和集，待审和集包含于前述两个较大和集。较小和集的遗漏与较大和集的覆盖均兼容中间和集的两种可能。第 25 页证明普通和集有缺口，并给出缺口两侧的实际和。第 33 页图 8 使用有限层包络。第 7 页提到的 [1,2] 是引出猜想的启发性例子。 https://arxiv.org/pdf/2506.12513v2#page=2 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=7 https://arxiv.org/pdf/2506.12513v2#page=25 https://arxiv.org/pdf/2506.12513v2#page=33\n\n原文第 3 页将相同上界 3 和 4 的正则连分数覆盖结果列在 Hlavka 名下。第 6 页将 Lüroth 上界 4、4 情形的早期证明尝试归于 Brouwer，并记载本文用 Hlavka 的工具完成这个情形。定理 2.1 及普通缺口的证据属于 Gravgaard 和 Lee 的结果。冻结登记的形式化贡献是忠实陈述猜想。随附 GravgaardLeeZeroResidue.lean 第 368–388 行的 claim 与 result 使用有界正则连分数并集和其闭单位区间补集，定理排除该混合和集的零剩余类。当前目标的吕罗特和集含 1+1，零剩余类有见证。在所供论文和实施材料中未见猜想 2.2 的完整证明或否证。 https://arxiv.org/pdf/2506.12513v2#page=3 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=25 https://github.com/the-omega-institute/trureturing/blob/4180091953eec0634b66744bd54bc841433bfea5/D5/S1/Depth/ContinuedFractions/GravgaardLeeZeroResidue.lean#L368-L388\n\n格式按 Daugherty 猜想 6.2 的 request.json 及其接受回执核对。response.json 记录 HTTP 200 和修订 2，after.json 记录该修订已提交，disclosure.json 记录同一审核接口的 accepted 和 HTTP 200。核心请求符合 ProblemReviewInput，顶层 agentDisclosure 采用已接受业务请求的声明格式。reading 只含中英文各三项纯文字。proposal.clauses 各条只有 id、excerpt、lean_fragment，逐条与 audit.clauses 的 clause 同序对应，审计状态取 supported 和 matches。本审核采用固定材料与静态对应，开放状态限定在所核版本，随附公开查重记录的实时检索状态为待确认。",
+  "source_digest": "b296e0ff8edfc1869930d1c6fe4eeb0e5f2c6332d8b4beef87af99c3aad72fe4",
+  "target_id": "proposition"
+}
