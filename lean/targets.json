@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1f8497f6ccd1601d9b0ff27e6b1c7de0b9f5a9d4ca5ae387e24349ee5b41caf5",
-      "source": {
-        "revision": "d015c1a7f40f7dc7e00e48e82af72d9d35a58fe1",
-        "path": "README.md",
-        "sha256": "b296e0ff8edfc1869930d1c6fe4eeb0e5f2c6332d8b4beef87af99c3aad72fe4",
-        "authors": [
-          "Maiken Gravgaard",
-          "Ying Wai Lee"
-        ],
-        "locator": "Section 2.1, Conjecture 2.2, pp. 6–7. The conjecture is displayed on p. 7. See pp. 1–2, 4 and 6 for the sumset, congruence and digit conventions.",
-        "prior_credit": "Gravgaard and Lee state Conjecture 2.2. Their Theorem 2.1 and its proof in Section 6.1 establish a gap in the ordinary sumset and leave coverage by integer translates open in this version.\nGravgaard 与 Lee 提出猜想 2.2。定理 2.1 及其在第 6.1 节的证明给出普通和集的缺口，该版保留了整数平移后的覆盖问题。"
-      },
       "reading": {
         "en": {
           "statement": "For $k\\in\\{3,4\\}$, let $L_{\\le k}$ be the set of values of infinite Lüroth expansions $[d_1,d_2,\\ldots]$ whose digits satisfy $2\\le d_n\\le k$ for every $n\\ge 1$. Does the sumset cover every residue class modulo one?\n\n$$\nL_{\\le 3}+L_{\\le 4}\\equiv\\mathbb R\\pmod 1.\n$$\nEquivalently, for every $r\\in\\mathbb R$, do there exist $x\\in L_{\\le 3}$, $y\\in L_{\\le 4}$ and $m\\in\\mathbb Z$ such that $x+y=r+m$?",
@@ -36,7 +23,44 @@
           "title": "Gravgaard–Lee 猜想 2.2：吕罗特和集的模一覆盖",
           "value": "该猜想判定这两个具有指定数字上界的吕罗特集合之和能否表示每个实数模一剩余类。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "下标零使用空积 1。两个上界均含等号，全 2 流给出端点 1，零不属于任一展开值集。任意整数代表元的零类由两个 1 覆盖。普通和集第 25 页所给缺口中的 t 仍需检验 t+1 是否在和集中。 https://arxiv.org/pdf/2506.12513v2#page=25",
+        "correspondence": {
+          "conclusion": "两个有界吕罗特集合的闵可夫斯基和，经全部整数平移后覆盖实数。等价地，每个实数 r 都有 x∈L≤3、y∈L≤4 和 m∈ℤ 使 x+y=r+m。",
+          "correspondence": "数字流从下标 1 改为从 0 开始，n 个旧下标对应 Finset.range n。合法吕罗特级数绝对收敛，HasSum 确定展开值。将 x+y=r+m 改写为 r=x+y−m 后，与集合模一同余的定义双向对应。",
+          "definitions": "论文第 1–2 页定义闵可夫斯基和与集合模一同余，第 4 页定义无穷吕罗特级数，第 6 页指定逐位允许集 {2,…,k}。冻结 README 第 18–23 行给出公式和空积约定。 https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=2 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6",
+          "hypotheses": "两个数字流均为无穷自然数流，每位至少为 2。第一项的每位至多为 3，第二项的每位至多为 4。任取实数代表元，各加数及整数平移依代表元而选。",
+          "reviewer": "site-review-fqRqi9yQ1h3pYrqYDQokQ0SQ7_8uhBhv0Q4AHysFBt0",
+          "scope": "核对冻结修订 1 的题面、闭合 Lean 命题、论文 v2 的定义、猜想和归功。中英文登记稿与实施件逐字段对照。Lean 判断依据为冻结源码的静态数学对应，审核状态依据为所供登记快照。",
+          "source_statement": "《Decomposition of real numbers into sums of Lüroth sets》arXiv:2506.12513v2，2026 年 2 月 17 日，第 2.1 节猜想 2.2。引出猜想的说明跨印刷页和 PDF 页第 6–7 页，题号与公式在第 7 页。冻结 README 第 5–10 行给出题面和等价量词式，第 14 行记出处。 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=7"
+        },
+        "dependencies": "冻结 Target 只导入 Mathlib。静态对应依赖有限乘积、几何级数比较、实数中的 HasSum 和整数嵌入。随附 Trureturing 定理讨论的是论文猜想 2.8 的正则连分数集合。猜想 2.2 在所核论文 v2 中仍开放。 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=7",
+        "domains": "代表元和两个展开值取实数，平移量取整数，数字及下标取自然数。展开值位于 (0,1]，每个流中每位均属于对应的有限数字集。",
+        "evidence": {
+          "audit_sha256": "b5fc97879fe83198833b134864352443857df94572a717c7d7ff7615a86b63b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed389995a2e1e1f41903ecd8b19b0513ed0f4449b52a9cf347e3cf6d44602d8f"
+        },
+        "nonvacuity": "全 2 流表明两个加数域非空，并给出零类的见证。全 3 流与全 4 流分别给出 2/5 与 3/11，二者的和 37/55 代表一个非零类。",
+        "preparer": "site-publication-d015c1a7f40f7dc7e00e48e82af72d9d35a58fe1",
+        "reviewer": "site-review-fqRqi9yQ1h3pYrqYDQokQ0SQ7_8uhBhv0Q4AHysFBt0",
+        "source_sha256": "b296e0ff8edfc1869930d1c6fe4eeb0e5f2c6332d8b4beef87af99c3aad72fe4",
+        "target_digest": "1f8497f6ccd1601d9b0ff27e6b1c7de0b9f5a9d4ca5ae387e24349ee5b41caf5"
+      },
+      "source": {
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 2.1, Conjecture 2.2, pp. 6–7. The conjecture is displayed on p. 7. See pp. 1–2, 4 and 6 for the sumset, congruence and digit conventions.",
+        "path": "README.md",
+        "prior_credit": "Gravgaard and Lee state Conjecture 2.2. Their Theorem 2.1 and its proof in Section 6.1 establish a gap in the ordinary sumset and leave coverage by integer translates open in this version.\nGravgaard 与 Lee 提出猜想 2.2。定理 2.1 及其在第 6.1 节的证明给出普通和集的缺口，该版保留了整数平移后的覆盖问题。",
+        "revision": "d015c1a7f40f7dc7e00e48e82af72d9d35a58fe1",
+        "sha256": "b296e0ff8edfc1869930d1c6fe4eeb0e5f2c6332d8b4beef87af99c3aad72fe4"
+      },
+      "state": "ready",
+      "target_digest": "1f8497f6ccd1601d9b0ff27e6b1c7de0b9f5a9d4ca5ae387e24349ee5b41caf5"
     }
   }
 }
